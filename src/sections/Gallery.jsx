@@ -21,7 +21,7 @@ import pic13 from '../assets/gallery/xyz1.jpg'
 // import pic10 from '../assets/gallery/10.png'
 
 
-
+ 
 import Slider from 'react-slick';
 
 import 'slick-carousel/slick/slick.css';

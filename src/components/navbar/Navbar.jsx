@@ -3,6 +3,7 @@ import { Phone, Xmark, MenuScale } from "iconoir-react"; // Importing icons for 
 import logo from "../../assets/navbar/images.png"; // Importing Prestige Logo
 import { Link } from "react-router-dom"; // Importing Link for routing
  import arrow from "../../assets/navbar/whitearrow.png";
+import { trackContactFormOpen } from "../../utils/analytics";
 
 // Banner component
 export const Banner = ({ setContactModal }) => {
@@ -27,7 +28,10 @@ export const Banner = ({ setContactModal }) => {
         <span className={`font-sans font-semibold ${isMobile ? "text-[14px] leading-[14px]" : "text-[18px] leading-[17.63px]"}`}>
           Exclusive Pre-launch price and offers{" "}
         </span>
-        <div className="flex items-center justify-center gap-[4px] cursor-pointer" onClick={() => setContactModal(true)}>
+        <div className="flex items-center justify-center gap-[4px] cursor-pointer" onClick={() => {
+          setContactModal(true);
+          trackContactFormOpen();
+        }}>
           <span className={`font-sans font-semibold ${isMobile ? "text-[14px] leading-[14px]" : "text-[18px] leading-[17.63px]"} hover:underline hover:decoration-white`}>Get it now</span>
           <img src={arrow} alt=""  className="w-5 h-4"/>
         </div>

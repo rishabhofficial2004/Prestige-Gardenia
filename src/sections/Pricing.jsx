@@ -5,6 +5,7 @@ import bhk2 from '../assets/gallery/image9.png';
 import bhk3 from '../assets/gallery/16.webp';
 import bhk5 from '../assets/gallery/image2.jpg';
 import bhk4 from '../assets/home/HOME.webp';
+import { trackContactFormOpen } from "../utils/analytics";
 
 const Pricing = ({ setContactModal, contactmodal, formSubmitted }) => {
   const [activeTab, setActiveTab] = useState(0);
@@ -67,7 +68,10 @@ const Pricing = ({ setContactModal, contactmodal, formSubmitted }) => {
 
                 <Button
                   text="Get Pricing"
-                  onClick={() => setContactModal(!contactmodal)}
+                  onClick={() => {
+                    setContactModal(!contactmodal);
+                    if (!contactmodal) trackContactFormOpen();
+                  }}
                   className="absolute w-max top-1/2 right-0 transform -translate-y-1/2 px-6 py-3 text-center font-body font-semibold text-sm sm:text-base transition-all duration-300 ease-in-out"
                   showArrow={false}
                 />

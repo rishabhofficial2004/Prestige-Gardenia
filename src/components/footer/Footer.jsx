@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../button/buttonMain';  // Reusable button component
 import contactbanner from '../../assets/footer/footer.webp';
+import { trackContactFormOpen } from "../../utils/analytics";
 
 // Footer Component
 export const Footer = ({ contactmodal, setContactModal }) => {
@@ -37,7 +38,10 @@ export const Footer = ({ contactmodal, setContactModal }) => {
               <Button 
                 text="Fill the form" 
                 className="text-center my-2 md:my-6 h-fit md:py-4 md:px-16 py-3 px-8 w-fit scroll-to-top" 
-                onClick={() => setContactModal(!contactmodal)} 
+                onClick={() => {
+                  setContactModal(!contactmodal);
+                  if (!contactmodal) trackContactFormOpen();
+                }} 
                 showArrow={false}
               />
             </div>

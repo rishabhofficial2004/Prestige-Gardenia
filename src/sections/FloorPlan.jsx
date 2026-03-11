@@ -8,6 +8,7 @@ import pic1 from '../assets/floor-plans/floorPlanGodrejPark.png';
 import pic2 from '../assets/floor-plans/floorPlanGodrejPark.png';
 import pic3 from '../assets/floor-plans/floorPlanGodrejPark.png';
 import pic4 from '../assets/floor-plans/floorPlanGodrejPark.png';
+import { trackContactFormOpen } from "../utils/analytics";
 
 const images = [
   { src: pic1, caption: "2 BHK" },
@@ -132,6 +133,7 @@ export const FloorPlan = ({ setContactModal, contactmodal }) => {
                     className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 px-14 py-3 text-white bg-godrejgreen2  text-center rounded-lg text-xs md:text-lg font-medium"
                     onClick={() => {
                       setContactModal(true);
+                      trackContactFormOpen();
                       // console.log('Button clicked'); 
                     }}
                   >

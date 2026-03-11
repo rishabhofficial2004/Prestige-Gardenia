@@ -1,6 +1,7 @@
 import React from 'react';
 import image from '../assets/gallery/image7.png';
 import Button from '../components/button/buttonMain';
+import { trackContactFormOpen } from "../utils/analytics";
 
 // Overview Component
 export const Overview = ({ contactmodal, setContactModal }) => {
@@ -39,7 +40,10 @@ export const Overview = ({ contactmodal, setContactModal }) => {
           <Button
                 text="Enquire Now!"
                 className=""
-                onClick={() => setContactModal(!contactmodal)} // Toggle contact modal on button click
+                onClick={() => {
+                  setContactModal(!contactmodal);
+                  if (!contactmodal) trackContactFormOpen();
+                }} // Toggle contact modal on button click
               />
           
         </div>

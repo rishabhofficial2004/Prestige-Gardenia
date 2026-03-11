@@ -12,7 +12,7 @@ const Button = ({ text, onClick, className, showArrow = true }) => {
       onClick={onClick} // Click event handler
     >
       <div>
-        {text} {/* Displaying button text */}
+        {text} {/* Displaying button text */} 
       </div>
       {/* Conditionally render the arrow icon based on the showArrow prop */}
       {/* {showArrow && <img src={arrow} alt="arrow" className="ml-2 hidden md:block" />} Arrow icon */}

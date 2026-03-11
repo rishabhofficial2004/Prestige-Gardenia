@@ -4,41 +4,15 @@ import { db } from "../../firebase"; // Firebase Firestore instance
 import { collection, addDoc, getDocs, query, where } from "firebase/firestore";
 import ReactGA from "react-ga4"; // Google Analytics 4
 import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
+import "react-datepicker/dist/react-datepicker.css"; 
 import { Calendar, Xmark } from "iconoir-react"; // Icon library
 import overlaybg from "../../assets/overlay-bg-site.png"; // Background image
 import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
+import { getUTMParams } from "../../utils/analytics";
 
 // Importing environment variables
-const trackingId = import.meta.env.VITE_GA_MEASUREMENT_ID;
 const ip_api = import.meta.env.VITE_IP_API;
-
-// Initialize Google Analytics
-ReactGA.initialize(trackingId);
-
-/**
- * Utility function to extract UTM parameters from the URL.
- * @returns {object} An object containing UTM parameters.
- */
-function getUTMParams() {
-  const params = new URLSearchParams(window.location.search);
-  const source = params.get("utm_source"); // Corrected parameter names (use underscores)
-  const medium = params.get("utm_medium");
-  const campaign = params.get("utm_campaign");
-  ReactGA.send({
-    hitType: "pageview",
-    utm_source: source,
-    utm_medium: medium,
-    utm_campaign: campaign,
-  });
-
-  return {
-    utmSource: source || "",
-    utmMedium: medium || "",
-    utmCampaign: campaign || "",
-  };
-}
 
 /**
  * Utility function to get the current Unix timestamp.
@@ -187,11 +161,25 @@ export const SiteVisitForm = ({ sitevisitmodal, setSiteVisitModal }) => {
       const result = await response.json();
       console.log("Success:", result);
   
-      ReactGA.event({
-        category: "Form Submission",
-        action: "lead_form_submit",
-        label: "Lead Form",
-        value: 1,
+      /* GA4 Event Tracking via GTM DataLayer */
+      if (window.dataLayer) {
+        window.dataLayer.push({
+          event: "lead_form_submit",
+          form_name: "site_visit_form",
+          project: "Prestige Gardenia Estate Phase 2",
+          utm_source: utmParams.utmSource,
+          utm_medium: utmParams.utmMedium,
+          utm_campaign: utmParams.utmCampaign,
+        });
+      }
+
+      /* GA4 Event Tracking via react-ga4 */
+      ReactGA.event("lead_form_submit", {
+        form_name: "site_visit_form",
+        project: "Prestige Gardenia Estate Phase 2",
+        utm_source: utmParams.utmSource,
+        utm_medium: utmParams.utmMedium,
+        utm_campaign: utmParams.utmCampaign,
       });
   
       // Clear form fields after successful submission

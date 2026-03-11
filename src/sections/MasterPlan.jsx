@@ -1,6 +1,7 @@
 import React from "react";
 import masterplan from "../assets/masterPlan/masterPlan.webp";
 import Button from "../components/button/buttonMain";
+import { trackContactFormOpen } from "../utils/analytics";
 
 // Reusable Button Component
 
@@ -27,7 +28,10 @@ export const MasterPlan = ({ setContactModal, contactmodal }) => {
         {/* Get Master Plan Button */}
         <Button
             text="Download Brochure"
-            onClick={() => setContactModal(!contactmodal)}
+            onClick={() => {
+              setContactModal(!contactmodal);
+              if (!contactmodal) trackContactFormOpen();
+            }}
             className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
             showArrow={false} // Arrow will not be displayed
           />

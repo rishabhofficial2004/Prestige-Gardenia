@@ -2,6 +2,7 @@ import herobanner from "../assets/home/gardeniahome.webp"; // Importing hero ban
 import Button from "../components/button/buttonMain"; // Importing the Button component for reusability
 import homeLocation from "../assets/home/location.svg"; // Importing location icon
 import { useEffect, useState } from "react";
+import { trackContactFormOpen } from "../utils/analytics";
 // eslint-disable-next-line react/prop-types
 
 
@@ -86,7 +87,10 @@ export const Home = ({ contactmodal, setContactModal }) => {
               {/* Enquire Now Button using the reusable Button component */}
               <Button
                 text="Enquire Now!"
-                onClick={() => setContactModal(!contactmodal)} // Toggle contact modal on button click
+                onClick={() => {
+                  setContactModal(!contactmodal);
+                  if (!contactmodal) trackContactFormOpen();
+                }} // Toggle contact modal on button click
               />
             </div>
           </div>
@@ -103,7 +107,7 @@ export const Home = ({ contactmodal, setContactModal }) => {
             <p className="max-w-96 font-body text-left text-black md:text-2xl text-xs font-medium leading-[130%]">
             STRR{/* Location name */}
             </p>
-          </div>
+          </div> 
         </div>
       </div>
     </div>

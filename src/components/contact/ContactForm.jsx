@@ -6,12 +6,7 @@ import overlaybg from "../../assets/gallery/14.webp";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { isValidPhoneNumber } from "libphonenumber-js";
-
-const trackingId = import.meta.env.VITE_GA_MEASUREMENT_ID;
-
-if (trackingId) {
-  ReactGA.initialize(trackingId);
-}
+import { getUTMParams } from "../../utils/analytics";
 
 const gtag_report_conversion = (url) => {
   if (typeof gtag !== "undefined") {
@@ -51,27 +46,6 @@ const ContactForm = ({ contactmodal, setContactModal, setSiteVisitModal }) => {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
-
-  function getUTMParams() {
-    const params = new URLSearchParams(window.location.search);
-
-    const source = params.get("utm_source");
-    const medium = params.get("utm_medium");
-    const campaign = params.get("utm_campaign");
-
-    ReactGA.send({
-      hitType: "pageview",
-      utm_source: source,
-      utm_medium: medium,
-      utm_campaign: campaign,
-    });
-
-    return {
-      utmSource: source || "",
-      utmMedium: medium || "",
-      utmCampaign: campaign || "",
-    };
-  }
 
   useEffect(() => {
     setUtmParams(getUTMParams());
@@ -165,8 +139,20 @@ const ContactForm = ({ contactmodal, setContactModal, setSiteVisitModal }) => {
       /* Google Ads Conversion */
       gtag_report_conversion();
 
-      /* GA4 Event Tracking */
-      ReactGA.event("contact_form_submit", {
+      /* GA4 Event Tracking via GTM DataLayer */
+      if (window.dataLayer) {
+        window.dataLayer.push({
+          event: "lead_form_submit",
+          form_name: "contact_form",
+          project: "Prestige Gardenia Estate Phase 2",
+          utm_source: utmParams.utmSource,
+          utm_medium: utmParams.utmMedium,
+          utm_campaign: utmParams.utmCampaign,
+        });
+      }
+
+      /* GA4 Event Tracking via react-ga4 */
+      ReactGA.event("lead_form_submit", {
         form_name: "contact_form",
         project: "Prestige Gardenia Estate Phase 2",
         utm_source: utmParams.utmSource,
@@ -225,7 +211,7 @@ const ContactForm = ({ contactmodal, setContactModal, setSiteVisitModal }) => {
             </button>
 
             <div className="font-subheading font-semibold text-[28px] text-center pt-8">
-              Want to know more? Enquire Now!
+              Want to know more? Enquire Now! 
             </div>
 
             <div className="mx-auto max-w-sm pt-8 w-full">
@@ -262,7 +248,7 @@ const ContactForm = ({ contactmodal, setContactModal, setSiteVisitModal }) => {
 
             <div className="mx-auto max-w-sm w-full">
               <a
-                href="tel:+919353329893"
+                href="tel:+919353329893" 
                 className="text-white my-5 p-2 w-full bg-PrestigeBrown flex items-center justify-center"
               >
                 <Phone className="w-5 h-5 mr-2" />

@@ -1,6 +1,20 @@
 import React, {useState, useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useSpring, animated } from 'react-spring';
+import ReactGA from "react-ga4";
+
+const PageTracker = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    ReactGA.send({
+      hitType: "pageview",
+      page: location.pathname + location.search,
+    });
+  }, [location]);
+
+  return null;
+};
 
 
 import { Home } from "./sections/Home";
@@ -20,15 +34,15 @@ import  ContactForm  from "./components/contact/ContactForm";
 // import { FloorPlan } from "./sections/FloorPlan";
 // import { Highlights } from "./sections/Highlights";
 
-const RevealOnScroll = ({ children }) => {
-  const ref = useRef(null);
+const RevealOnScroll = ({ children }) => { 
+  const ref = useRef(null); 
   const [isIntersecting, setIntersecting] = React.useState(false);
 
-  const props = useSpring({
-    opacity: isIntersecting ? 1 : 0,
+  const props = useSpring({ 
+    opacity: isIntersecting ? 1 : 0, 
     transform: isIntersecting ? 'translateY(0)' : 'translateY(20px)',
-    config: { mass: 1, tension: 210, friction: 20 }
-  });
+    config: { mass: 1, tension: 210, friction: 20 } 
+  }); 
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -61,6 +75,7 @@ export const PageRoute = () => {
 
   return (
     <BrowserRouter>
+      <PageTracker />
      {sitevisitmodal && (
         <SiteVisitForm
           sitevisitmodal={sitevisitmodal}
@@ -175,7 +190,7 @@ export const PageRoute = () => {
                 contactmodal={contactmodal}
                 setContactModal={setContactModal}
               />
-            </RevealOnScroll>
+            </RevealOnScroll> 
           </>
         } />
         <Route path="/MasterPlan" element={
